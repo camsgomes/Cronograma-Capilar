@@ -1,0 +1,456 @@
+:root {
+    /* Fundos */
+    --color-bg-dark: #1A0B2E;
+    --color-bg-light: #2E1A47;
+
+    /* Paleta principal */
+    --color-primary: #D946EF;
+    --color-secondary: #A855F7;
+    --color-tertiary: #E879F9;
+
+    /* Textos */
+    --color-text-light: #F9FAFB;
+    --color-text-dark: #1C1C1C;
+    --color-text-muted: #C7A2E3;
+
+    /* Bordas e sombras */
+    --color-border: #5B2E88;
+    --radius: 12px;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+
+    /* Layout */
+    --header-height: 72px;
+    --transition: 0.25s ease;
+}
+
+/* ====== RESET ====== */
+* {
+    margin: 0;
+    padding: 0;
+    outline: none;
+    border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: 0.2s linear;
+    font-family: "Roboto", sans-serif;
+    box-sizing: border-box;
+}
+
+/* ====== BODY ====== */
+body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+}
+
+/* ====== SEÇÕES ====== */
+section {
+    padding: 4rem 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
+}
+
+/* ====== HEADER ====== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    border-bottom: 1px solid var(--color-border);
+    background: rgba(26, 11, 46, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.header section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.2rem 0;
+}
+
+.navMenu a {
+    margin: 0 2rem;
+    font-size: 1.3rem;
+    color: var(--color-text-light);
+    position: relative;
+}
+
+.navMenu a:hover {
+    color: var(--color-tertiary);
+}
+
+.navMenu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-tertiary);
+    transition: width 0.3s ease;
+}
+
+.navMenu a:hover::after {
+    width: 100%;
+}
+
+/* ====== HOME ====== */
+.home-conteudo {
+    position: relative;
+    height: 100vh;
+    background: url("./imagens/paginaHome.png") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 2rem;
+}
+
+.home-conteudo .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    /* escurece a imagem para o texto sobressair */
+    z-index: 1;
+}
+
+.conteudo {
+    position: relative;
+    z-index: 2;
+    max-width: 60rem;
+    color: #f8f8f8;
+}
+
+.conteudo h1 {
+    font-size: 4.5rem;
+    color: #ff7fff;
+    /* rosa mais suave e legível sobre o fundo roxo */
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.conteudo p {
+    font-size: 1.6rem;
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .conteudo h1 {
+        font-size: 3rem;
+    }
+
+    .conteudo p {
+        font-size: 1.4rem;
+    }
+}
+
+
+/* ====== BOTÕES ====== */
+.botao {
+    background: var(--color-secondary);
+    color: #fff;
+    padding: 1rem 2.5rem;
+    font-size: 1.6rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 2rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+}
+
+.botao:hover {
+    transform: scale(1.05);
+    background: var(--color-tertiary);
+}
+
+/* ====== TÍTULOS ====== */
+.title {
+    font-size: 3.2rem;
+    color: var(--color-text-light);
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+    letter-spacing: 0.1rem;
+}
+
+/* ====== TRATAMENTOS ====== */
+.tratamentos {
+    background-color: var(--color-bg-dark);
+    padding: 6rem 2rem;
+}
+
+.tratamentos-container {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    background-color: #1f1233;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.tratamentos-img {
+    flex: 1;
+}
+
+.tratamentos-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tratamentos-texto {
+    flex: 1;
+    padding: 3rem;
+    background-color: var(--color-bg-light);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tratamentos-texto h3 {
+    font-size: 2rem;
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+}
+
+.tratamentos-texto p {
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+}
+
+.tratamentos-texto strong {
+    color: var(--color-tertiary);
+}
+
+.tratamentos .botao {
+    align-self: flex-start;
+    background-color: var(--color-primary);
+    font-size: 1.2rem;
+    margin-top: 1rem;
+}
+
+.tratamentos .botao:hover {
+    background-color: var(--color-tertiary);
+    transform: scale(1.05);
+}
+
+/* ====== RESPONSIVO ====== */
+@media (max-width: 768px) {
+    .tratamentos-container {
+        flex-direction: column;
+    }
+
+    .tratamentos-img img {
+        height: 300px;
+    }
+
+    .tratamentos-texto {
+        padding: 2rem;
+    }
+}
+
+
+/* ====== CURVATURAS ====== */
+.curvaturas .box-conteudos {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.curvaturas .box-conteudos div {
+    background-color: var(--color-bg-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 2rem;
+    max-width: 350px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.curvaturas .box-conteudos div:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.curvaturas img {
+    width: 100%;
+    border-radius: var(--radius);
+    margin-bottom: 1rem;
+}
+
+.curvaturas h4 {
+    font-size: 1.8rem;
+    color: var(--color-tertiary);
+    margin-bottom: 1rem;
+}
+
+.curvaturas p {
+    font-size: 1.4rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+/* ====== RESPONSIVIDADE ====== */
+@media (max-width: 768px) {
+    .navMenu a {
+        margin: 0 1rem;
+        font-size: 1.1rem;
+    }
+
+    .conteudo h1 {
+        font-size: 3.5rem;
+    }
+
+    .tratamentos .tratamento {
+        flex-direction: column;
+    }
+
+    .curvaturas .box-conteudos {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* ====== CRONOGRAMA (AGRUPADO) ====== */
+.lista-cronograma {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.bloco-mes {
+    background-color: var(--color-bg-dark);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+}
+
+.titulo-mes {
+    color: var(--color-tertiary);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 0.5rem;
+}
+
+.bloco-mes .item {
+    background: var(--color-bg-light);
+    color: var(--color-text-light);
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    box-shadow: var(--shadow);
+}
+
+.bloco-mes .item:hover {
+    background: rgba(217, 70, 239, 0.25);
+    transform: translateY(-3px);
+}
+
+.bloco-mes .item button {
+    background: transparent;
+    color: var(--color-tertiary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+}
+
+.bloco-mes .item button:hover {
+    color: #ff6dfb;
+    transform: scale(1.3);
+}
+
+/* ====== FORMULÁRIO ====== */
+.cronograma-container .formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+
+.cronograma-container .formulario input {
+    flex: 1 1 200px;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    font-size: 1rem;
+    border: 1px solid var(--color-border);
+}
+
+.cronograma-container .formulario button {
+    padding: 0.8rem 1.5rem;
+    background-color: var(--color-secondary);
+    color: #fff;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s ease;
+}
+
+.cronograma-container .formulario button:hover {
+    background-color: var(--color-tertiary);
+    transform: scale(1.05);
+}
+
+/* ====== LISTA DE ITENS ====== */
+#lista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: #fff;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ====== BOTÃO DE REMOVER ====== */
+.item button {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.item button:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.2);
+}
